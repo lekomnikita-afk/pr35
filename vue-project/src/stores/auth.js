@@ -8,19 +8,19 @@ export const useAuthStore = defineStore('auth', {
   }),
 
   getters: {
-    isAuthenticated: (state) => !state.token,
-    isAdmin: (state) => state.role == 'admin',
-    isUser: (state) => state.role == 'user'
+    isAuthenticated: (state) => !!state.token,
+    isAdmin: (state) => state.role === 'admin',
+    isUser: (state) => state.role === 'user'
   },
 
   actions: {
     login(credentials) {
       const { username, password } = credentials
 
-      if (username == 'admin' && password == 'admin123') {
+      if (username === 'admin' && password === 'admin123') {
         this.token = 'fake-admin-token'
         this.role = 'admin'
-      } else if (username == 'user' && password == 'user123') {
+      } else if (username === 'user' && password === 'user123') {
         this.token = 'fake-user-token'
         this.role = 'user'
       } else {
@@ -53,6 +53,7 @@ export const useAuthStore = defineStore('auth', {
       if (newPassword.length < 4) {
         throw new Error('Новый пароль должен быть не короче 4 символов')
       }
+      // Имитация успешного запроса к серверу
       return 'Пароль изменён'
     }
   }

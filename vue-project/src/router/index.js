@@ -43,7 +43,7 @@ router.beforeEach((to, from, next) => {
   } else if (to.meta.requiresAdmin && !authStore.isAdmin) {
     // Если маршрут только для админа, а роль 'user' — возвращаем в профиль
     next('/profile')
-  } else if (to.path == '/login' && authStore.isAuthenticated) {
+  } else if (to.path === '/login' && authStore.isAuthenticated) {
     // Если уже авторизован и идет на страницу входа — в профиль
     next('/profile')
   } else {
